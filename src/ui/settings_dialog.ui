@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>settingsDialog</class>
+ <widget class="QDialog" name="settingsDialog">
+  <property name="windowTitle">
+   <string>Settings | Torque Calculator</string>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>510</width>
+    <height>360</height>
+   </size>
+  </property>
+  <layout class="QVBoxLayout" name="settingsLayout">
+   <item>
+    <widget class="QLabel" name="heading">
+     <property name="text">
+      <string>Settings</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 17px; font-weight: 700; color: #164f8a;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="settings_heading_rule">
+     <property name="frameShape">
+      <enum>QFrame::Shape::HLine</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Plain</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="settings_app_name">
+     <property name="text">
+      <string>Torque Calculator</string>
+     </property>
+     <property name="styleSheet">
+      <string>color:#71849a; font-size:11px;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="settings_tabs">
+     <widget class="QWidget" name="assumptions_tab">
+      <attribute name="title">
+       <string>Assumptions</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="assumptionsLayout">
+       <item>
+        <widget class="QScrollArea" name="assumptions_scroll">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::NoFrame</enum>
+         </property>
+         <widget class="QWidget" name="assumptions_content">
+          <layout class="QVBoxLayout" name="assumptionsContentLayout">
+           <property name="leftMargin">
+            <number>3</number>
+           </property>
+           <property name="rightMargin">
+            <number>3</number>
+           </property>
+           <property name="topMargin">
+            <number>3</number>
+           </property>
+           <property name="bottomMargin">
+            <number>3</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="assumptions_text">
+             <property name="textFormat"><enum>Qt::TextFormat::RichText</enum></property><property name="text">
+              <string>&lt;html&gt;&lt;body&gt;
+&lt;p style="margin:0px 0 7px 0; color:#164f8a; font-weight:600;"&gt;Scope&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• Analytical tightening torque estimates for API 6A flange studs and nuts, valve bonnet studs and nuts, and control line block cap screws.&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• A single friction coefficient represents the thread and bearing interfaces. Fasteners share load equally.&lt;/p&gt;
+&lt;p style="margin:28px 0 7px 0; color:#164f8a; font-weight:600;"&gt;Calculation basis&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• Flange torque uses a target stress of 50% of yield and the Annex H tensile stress area. This is an assembly torque estimate, not the separate closure-bolting stress assessment required by API 6A Section 8.1.1. The nut geometry is estimated from nominal stud diameter.&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• Bonnet and control line block minimum preload balances the pressure separation force over the gasket sealing diameter. Maximum preload uses 83% of yield and the calculated design minimum external minor-diameter area.&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• Cap screw engagement adapts the Machinery's Handbook method to tensile yield strengths. The base engagement assumes a shear area twice the tensile stress area. The relative strength factor assumes the same shear-to-tensile yield ratio for both materials, which cancels from the calculation. The stress-area expression is applicable to conventional steels with ultimate tensile strength up to 180,000 psi. Ultimate tensile rupture versus thread stripping is not assessed.&lt;/p&gt;
+&lt;p style="margin:28px 0 7px 0; color:#164f8a; font-weight:600;"&gt;Materials and geometry&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• Automatic yield selection uses nominal diameter and the adopted material lookup. Manual entry allows a specified yield value to be entered independently of the grade selector.&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• All torque equations use the basic pitch diameter. Bonnet and control line block use the ASME B1.1 design minimum external minor diameter for UN/UNR threads; the minimum pitch diameter is tolerance-specific. The thread root is assumed to govern, with no smaller section such as a reduced shank or undercut. Confirm actual governing geometry. Automatically populated screw head maxima and normal-fit clearance hole drill sizes can be edited. Confirm actual bearing contact diameters.&lt;/p&gt;
+&lt;p style="margin:28px 0 7px 0; color:#164f8a; font-weight:600;"&gt;Interpretation&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• Mean torque is the arithmetic midpoint of the calculated bounds. A minimum above maximum indicates that the adopted load criteria do not provide a feasible torque range.&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• The calculation does not assess gasket seating load, additional mechanical or thermal loads, preload scatter, joint stiffness, fatigue, bearing capacity or complete thread failure behaviour. Results are engineering estimates, not assembly instructions or code compliance approval.&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="assumptions_inner_spacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Expanding</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+          <property name="styleSheet">
+           <string>QWidget#assumptions_content { background: white; }</string>
+          </property>
+         </widget>
+         <property name="styleSheet">
+          <string>QScrollArea#assumptions_scroll { background: white; border: none; } QScrollArea#assumptions_scroll &gt; QWidget &gt; QWidget { background: white; }</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="references_tab">
+      <attribute name="title">
+       <string>References</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="referencesLayout">
+       <item>
+        <widget class="QScrollArea" name="references_scroll">
+         <property name="widgetResizable"><bool>true</bool></property>
+         <property name="frameShape"><enum>QFrame::Shape::NoFrame</enum></property>
+         <widget class="QWidget" name="references_content">
+          <layout class="QVBoxLayout" name="referencesContentLayout">
+           <property name="leftMargin"><number>3</number></property>
+           <property name="rightMargin"><number>3</number></property>
+           <property name="topMargin"><number>3</number></property>
+           <property name="bottomMargin"><number>3</number></property>
+           <item>
+            <widget class="QLabel" name="references_heading">
+             <property name="text"><string>Reference publications</string></property>
+             <property name="styleSheet"><string>font-weight:600; color:#164f8a;</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="references_text">
+             <property name="textFormat"><enum>Qt::TextFormat::RichText</enum></property>
+             <property name="text"><string>&lt;html&gt;&lt;body&gt;
+
+&lt;p style="margin:0 0 10px 0;"&gt;• API Specification 6A, 21st Edition: Sections 8.1.1, 8.2 and 8.3, Tables 16–18 and Annex H (H.3.1–H.3.3). Closure bolting stress criteria, material guidance and flange torque basis.&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• ASME PCC-1–2022, Nonmandatory Appendix K, Equation (K-2): torque/preload relationship for 60-degree threads.&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• Machinery&amp;#x27;s Handbook, 29th Edition: pp. 1536–1537 (thread stress areas and engagement), 1682–1683 (socket head cap screws and clearance holes), 1817–1843 (Unified thread geometry).&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• ASME B1.1-2024, Sections 5.4 and 8.3.1(f)(1), pp. 81 and 122: minimum external minor diameter for UN/UNR design purposes.&lt;/p&gt;
+&lt;p style="margin:0 0 10px 0;"&gt;• ASTM A193/A193M–12b, Table 2; ASTM A320/A320M–11a, Table 1; ASTM A453/A453M–17, Table 5: material yield properties.&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</string></property>
+             <property name="wordWrap"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item><spacer name="referencesSectionGap"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item><item>
+            <widget class="QLabel" name="criteria_heading">
+             <property name="text"><string>Adopted calculation criteria</string></property>
+             <property name="styleSheet"><string>font-weight:600; color:#164f8a;</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="criteria_text">
+             <property name="textFormat"><enum>Qt::TextFormat::RichText</enum></property>
+             <property name="text"><string>&lt;html&gt;&lt;body&gt;&lt;p style="margin:0 0 10px 0;"&gt;• Flange: 0.50 yield target using tensile stress area. Bonnet and cap screw: 0.83 yield limit using design minimum root area.&lt;/p&gt;&lt;p style="margin:0 0 10px 0;"&gt;• Stud/nut torque follows API 6A H.3, using basic pitch diameter as verified against Table H.2. Cap screw torque follows PCC-1 K-2 with basic pitch diameter and average bearing diameter. Annex H distinguishes tensile stress area from the minimum section required for Section 8.1.1.&lt;/p&gt;&lt;p style="margin:0 0 10px 0;"&gt;• API 6A Annex H gives lower assembly stress guidance for specified flange sizes and ratings; the calculator does not select those connections or their special limits.&lt;/p&gt;&lt;p style="margin:0 0 10px 0;"&gt;• Material selection screens diameter against the adopted lookup only; it does not establish suitability for pressure rating, temperature, exposure, hardness, BSL or sour service.&lt;/p&gt;&lt;p style="margin:0 0 10px 0;"&gt;• Automatic material lookup: B7 and 660D: 105,000 psi through 2.5 in, 95,000 psi above 2.5 through 4 in. L7: 105,000 psi through 2.5 in. L43: 105,000 psi through 4 in. B7M: 80,000 psi through 4 in. L7M: 80,000 psi through 2.5 in. Manual entry is available outside these adopted lookup ranges.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string></property>
+             <property name="wordWrap"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item><spacer name="referencesClosingNoteGap"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+           <item>
+            <widget class="QLabel" name="references_note">
+             <property name="text"><string>The reference publications are not distributed with the application. Confirm the applicable specification, material certification and joint design for the intended service.</string></property>
+             <property name="wordWrap"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="referencesSpacer">
+             <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+             <property name="sizeType"><enum>QSizePolicy::Expanding</enum></property>
+             <property name="sizeHint" stdset="0"><size><width>20</width><height>0</height></size></property>
+            </spacer>
+           </item>
+          </layout>
+          <property name="styleSheet"><string>QWidget#references_content { background: white; }</string></property>
+         </widget>
+         <property name="styleSheet"><string>QScrollArea#references_scroll { background: white; border: none; } QScrollArea#references_scroll &gt; QWidget &gt; QWidget { background: white; }</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="updates_tab">
+      <attribute name="title"><string>Updates</string></attribute>
+      <layout class="QVBoxLayout" name="updatesLayout">
+       <item><widget class="QLabel" name="current_version"><property name="text"><string>Current version:</string></property></widget></item>
+       <item><spacer name="updates_version_to_checkbox_gap"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>12</height></size></property></spacer></item><item><widget class="QCheckBox" name="check_on_launch"><property name="text"><string>Automatically check for updates on launch</string></property></widget></item>
+       <item><spacer name="updates_checkbox_to_information_gap"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>12</height></size></property></spacer></item><item><widget class="QLabel" name="update_information"><property name="text"><string>Checks stable GitHub Releases in the background. Updates are not downloaded or installed automatically; the application remains portable.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+       <item><spacer name="updates_information_to_status_gap"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property></spacer></item><item><widget class="QLabel" name="update_status"><property name="text"><string>Not checked yet</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+       <item><spacer name="updates_status_to_buttons_gap"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>14</height></size></property></spacer></item><item><layout class="QHBoxLayout" name="updateButtonLayout">
+        <item><widget class="QPushButton" name="check_now_button"><property name="text"><string>Check for updates</string></property></widget></item>
+        <item><widget class="QPushButton" name="open_release_button"><property name="text"><string>Download update</string></property><property name="enabled"><bool>false</bool></property></widget></item>
+        <item><spacer name="updateButtonSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property></spacer></item>
+       </layout></item>
+       <item><spacer name="updatesSpacer"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="about_tab">
+      <attribute name="title">
+       <string>About</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="aboutLayout">
+       <item>
+        <widget class="QLabel" name="about_text">
+         <property name="text">
+          <string>ZeroFlagLabs Torque Calculator  |  v2.0.0
+
+Analytical tightening torque and required thread engagement estimates for threaded fasteners.
+
+Portable Windows application.
+
+Original application code is MIT licensed.
+
+Reference datasets and third-party components, including PySide6/Qt, retain their respective rights and licences.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item><spacer name="about_github_section_gap"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>16</height></size></property></spacer></item><item><widget class="QLabel" name="github_link"><property name="text"><string>Project on GitHub</string></property></widget></item>
+       <item>
+        <spacer name="aboutSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttons">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::StandardButton::Close</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+</ui>

@@ -1,0 +1,133 @@
+[
+  {
+    "nominal_screw_size": "#0",
+    "nominal_screw_diameter": 0.0600,
+    "hole_diameter": 0.073
+  },
+
+  {
+    "nominal_screw_size": "#1",
+    "nominal_screw_diameter": 0.0730,
+    "hole_diameter": 0.089
+  },
+
+  {
+    "nominal_screw_size": "#2",
+    "nominal_screw_diameter": 0.0860,
+    "hole_diameter": 0.106
+  },
+
+  {
+    "nominal_screw_size": "#3",
+    "nominal_screw_diameter": 0.0990,
+    "hole_diameter": 0.120
+  },
+
+  {
+    "nominal_screw_size": "#4",
+    "nominal_screw_diameter": 0.1120,
+    "hole_diameter": 0.136
+  },
+
+  {
+    "nominal_screw_size": "#5",
+    "nominal_screw_diameter": 0.1250,
+    "hole_diameter": 0.154
+  },
+
+  {
+    "nominal_screw_size": "#6",
+    "nominal_screw_diameter": 0.1380,
+    "hole_diameter": 0.170
+  },
+
+  {
+    "nominal_screw_size": "#8",
+    "nominal_screw_diameter": 0.1640,
+    "hole_diameter": 0.194
+  },
+
+  {
+    "nominal_screw_size": "#10",
+    "nominal_screw_diameter": 0.1900,
+    "hole_diameter": 0.221
+  },
+
+  {
+    "nominal_screw_size": "1/4\"",
+    "nominal_screw_diameter": 0.2500,
+    "hole_diameter": 0.281
+  },
+
+  {
+    "nominal_screw_size": "5/16\"",
+    "nominal_screw_diameter": 0.3125,
+    "hole_diameter": 0.344
+  },
+
+  {
+    "nominal_screw_size": "3/8\"",
+    "nominal_screw_diameter": 0.3750,
+    "hole_diameter": 0.406
+  },
+
+  {
+    "nominal_screw_size": "7/16\"",
+    "nominal_screw_diameter": 0.4375,
+    "hole_diameter": 0.469
+  },
+
+  {
+    "nominal_screw_size": "1/2\"",
+    "nominal_screw_diameter": 0.5000,
+    "hole_diameter": 0.531
+  },
+
+  {
+    "nominal_screw_size": "5/8\"",
+    "nominal_screw_diameter": 0.6250,
+    "hole_diameter": 0.656
+  },
+
+  {
+    "nominal_screw_size": "3/4\"",
+    "nominal_screw_diameter": 0.7500,
+    "hole_diameter": 0.781
+  },
+
+  {
+    "nominal_screw_size": "7/8\"",
+    "nominal_screw_diameter": 0.8750,
+    "hole_diameter": 0.906
+  },
+
+  {
+    "nominal_screw_size": "1\"",
+    "nominal_screw_diameter": 1.0000,
+    "hole_diameter": 1.031
+  },
+
+  {
+    "nominal_screw_size": "1-1/4\"",
+    "nominal_screw_diameter": 1.2500,
+    "hole_diameter": 1.312
+  },
+
+  {
+    "nominal_screw_size": "1-1/2\"",
+    "nominal_screw_diameter": 1.5000,
+    "hole_diameter": 1.562
+  },
+
+  {
+    "nominal_screw_size": "1-3/4\"",
+    "nominal_screw_diameter": 1.7500,
+    "hole_diameter": 1.812
+  },
+
+  {
+    "nominal_screw_size": "2\"",
+    "nominal_screw_diameter": 2.0000,
+    "hole_diameter": 2.062
+  }
+]
