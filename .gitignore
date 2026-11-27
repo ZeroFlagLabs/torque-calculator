@@ -15,3 +15,6 @@ __pycache__/
 *.lnk
 .pytest_cache/
 /_*.py
+
+# Private engineering deliverables (local only)
+/deliverables/

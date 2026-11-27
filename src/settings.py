@@ -4,7 +4,8 @@ from PySide6.QtCore import QFile,QIODevice,QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QDialogButtonBox,QTabWidget
 from PySide6.QtUiTools import QUiLoader
-from app_info import APP_VERSION,GITHUB_URL
+from app_info import APP_TITLE,APP_VERSION,GITHUB_URL
+from dialog_theme import apply_dialog_theme, set_settings_identity
 
 def build_settings(parent):
     f=QFile(str(Path(__file__).parent/'ui/settings_dialog.ui'))
@@ -14,7 +15,7 @@ def build_settings(parent):
     d.setWindowIcon(parent.windowIcon());d.resize(526,500)
     d.buttons.button(QDialogButtonBox.StandardButton.Close).setFixedSize(106,30)
     d.buttons.rejected.connect(d.reject)
-    d.current_version.setText("Current version: v"+APP_VERSION)
+    set_settings_identity(d, APP_TITLE, APP_VERSION, 'Analytical tightening torque and required thread engagement estimates for threaded fasteners.')
     d.github_link.setText(f'<a href="{GITHUB_URL}">Project on GitHub</a>');d.github_link.setOpenExternalLinks(True)
     checker=parent.update_checker
     d.check_on_launch.setChecked(checker.enabled());d.check_on_launch.toggled.connect(checker.set_enabled)
@@ -31,4 +32,5 @@ def build_settings(parent):
     d.open_release_button.clicked.connect(open_release)
     checker.state_changed.connect(refresh);d.finished.connect(disconnect);refresh()
     d.tabs=d.findChild(QTabWidget,'settings_tabs')
+    apply_dialog_theme(d)
     return d

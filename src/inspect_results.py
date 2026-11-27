@@ -1,5 +1,6 @@
 """PV-style inspector displaying captured, full-precision engine intermediates."""
 from html import escape
+from dialog_theme import apply_dialog_theme, return_focus_after_selection
 from PySide6.QtWidgets import QDialog,QVBoxLayout,QHBoxLayout,QLabel,QFrame,QTabWidget,QWidget,QComboBox,QTextBrowser,QPushButton
 from PySide6.QtGui import QFont
 from PySide6.QtCore import Qt
@@ -8,7 +9,7 @@ from calculation_data import TITLE
 from math import pi,cos
 
 DIALOG_STYLE="""
-QDialog {background:#f0f0f0;color:#233a50;}
+QDialog {background:#f0f0f0;color:#242424;}
 QPushButton {background:#eaf3fc;color:#144b83;border:1px solid #9ebfe2;border-radius:5px;min-height:24px;padding:2px 8px;font-weight:600;}
 QPushButton:hover {background:#d9ecff;}
 QPushButton:disabled {color:#8795a5;background:#eff2f5;}
@@ -16,7 +17,7 @@ QFrame#heading_rule {color:#858585;}
 QTabWidget::pane {background:white;border:1px solid #e7e7e7;border-radius:4px;}
 QTabBar::tab {background:#f1f1f1;border:1px solid #e5e5e5;border-top-left-radius:5px;border-top-right-radius:4px;padding:4px 11px;color:#344556;}
 QTabBar::tab:selected {background:white;color:#1b3452;border-bottom-color:white;}
-QTextBrowser {background:white;border:1px solid #e7e7e7;border-radius:4px;color:#233a50;}
+QTextBrowser {background:white;border:1px solid #e7e7e7;border-radius:4px;color:#242424;}
 QComboBox {background:white;border:1px solid #b9cce1;border-radius:4px;min-height:22px;max-height:22px;padding:1px 4px;color:#243d58;}
 QComboBox:focus {border:2px solid #258aca;padding:0px 3px;}
 """
@@ -95,7 +96,7 @@ def html_breakdown(data,key,places):
         if data.mode!="Flange":dims.append(("External pitch diameter, min",n(float(data.row["ext_pitch_min"]))+" in"))
         if data.mode!="Cap screw":dims.append(("Bearing allowance K","0.125 in"))
         dims.append(("Stress factor","0.50" if data.mode=="Flange" else "0.83"))
-    lines=['<html><body style="font-family:Segoe UI,Arial,sans-serif;color:#233a50;font-size:10pt;">']
+    lines=['<html><body style="font-family:Segoe UI,Arial,sans-serif;color:#242424;font-size:10pt;">']
     for name,value in rows:lines.append('<p style="font-size:12pt;color:#164f8a;margin:3px 0 4px 0;"><b>'+escape(name+": "+value)+'</b></p>')
     if key=="torque" and not data.feasible:
         lines.append('<p style="color:#b42318;font-weight:600;">REVIEW: Minimum exceeds maximum; no feasible torque range.</p>')
@@ -103,8 +104,8 @@ def html_breakdown(data,key,places):
     for name,value in dims:lines.append('<tr><td>'+escape(name)+'</td><td align="right">'+escape(value)+'</td></tr>')
     lines.extend(['</table>','<p style="font-size:1pt;margin:0 0 12px 0;">&nbsp;</p>',_section_rule(),'<p style="font-size:10pt;margin:13px 0 13px 0;color:#164f8a;"><b>Calculation Breakdown</b></p>'])
     for i,s in enumerate(case_steps(data,key,places),1):
-        lines.extend(['<p style="font-size:10pt;margin:18px 0 7px 0;color:#164f8a;"><b>'+str(i)+'. '+escape(s.title)+'</b></p>',_math_equation(s.symbolic,s.symbol_fraction),'<p style="font-size:9pt;color:#667f94;margin:6px 0 4px 13px;">Substitution</p>',_math_equation(s.numeric,s.numeric_fraction),'<p style="font-size:10pt;margin:7px 0 3px 13px;color:#164f8a;"><b>Result: '+n(s.result)+(' '+escape(s.unit) if s.unit else '')+'</b></p>'])
-        if s.note:lines.append('<p style="font-size:9pt;margin:5px 0 12px 13px;color:#577189;">'+escape(s.note)+'</p>')
+        lines.extend(['<p style="font-size:10pt;margin:18px 0 7px 0;color:#164f8a;"><b>'+str(i)+'. '+escape(s.title)+'</b></p>',_math_equation(s.symbolic,s.symbol_fraction),'<p style="font-size:9pt;color:#667c94;margin:6px 0 4px 13px;">Substitution</p>',_math_equation(s.numeric,s.numeric_fraction),'<p style="font-size:10pt;margin:7px 0 3px 13px;color:#164f8a;"><b>Result: '+n(s.result)+(' '+escape(s.unit) if s.unit else '')+'</b></p>'])
+        if s.note:lines.append('<p style="font-size:9pt;margin:5px 0 12px 13px;color:#667c94;">'+escape(s.note)+'</p>')
     return '\n'.join(lines+['</body></html>'])
 
 def build_inspector(data,parent):
@@ -118,14 +119,17 @@ def build_inspector(data,parent):
         top=QHBoxLayout();top.addStretch();pv=QVBoxLayout();pv.setSpacing(4);pv.addWidget(QLabel("Precision"))
         c=QComboBox();c.setFixedSize(210,26);c.addItems([f"{i} DP" for i in range(7)]);c.setMaxVisibleItems(7);c.setCurrentIndex(3);pv.addWidget(c);top.addLayout(pv);v.addLayout(top)
         browser=QTextBrowser();browser.setObjectName(key+"_text");v.addWidget(browser,1)
-        note=QLabel("Full calculation precision is retained; the breakdown is rounded to the selected precision.");note.setStyleSheet("color:#657a91;font-size:10px;");v.addWidget(note)
+        note=QLabel("Full calculation precision is retained; the breakdown is rounded to the selected precision.");note.setStyleSheet("color:#667c94;font-size:10px;");v.addWidget(note)
         tabs.addTab(page,title);controls[key]=(c,browser)
     if len(keys)==1:tabs.tabBar().hide()
     def redraw(places):
         for key,(c,browser) in controls.items():
             old=c.blockSignals(True);c.setCurrentIndex(places);c.blockSignals(old)
             pos=browser.verticalScrollBar().value();browser.setHtml(html_breakdown(data,key,places));browser.verticalScrollBar().setValue(pos)
-    for c,_ in controls.values():c.currentIndexChanged.connect(redraw)
+    for combo, browser in controls.values():
+        combo.currentIndexChanged.connect(redraw)
+        return_focus_after_selection(combo, browser)
     foot=QHBoxLayout();foot.addStretch();close=QPushButton("Close");close.setFixedSize(106,30);close.clicked.connect(d.accept);foot.addWidget(close);layout.addLayout(foot)
     d.controls=controls;d.tabs=tabs;redraw(3)
+    apply_dialog_theme(d)
     return d

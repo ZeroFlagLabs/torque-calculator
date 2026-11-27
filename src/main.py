@@ -9,6 +9,7 @@ from calculator import calculate_flange_torque,calculate_bonnet_torque,calculate
 from status_bar import CenteredStatusBar
 from materials import MANUAL,RULES,yield_for
 from dialog_position import exec_centered
+from dialog_theme import apply_dialog_theme, ensure_light_scheme
 HERE=Path(__file__).resolve().parent
 from app_info import APP_TITLE as TITLE, APP_VERSION
 OPTION=APP_VERSION
@@ -409,6 +410,7 @@ class ModeTrack(QWidget):
         super().showEvent(event);self.sync()
 class Window(QMainWindow):
     def __init__(self):
+        ensure_light_scheme()
         super().__init__();self.setWindowTitle(TITLE);self.setWindowIcon(QIcon(str(HERE/"resources/icons/icon.ico")));self.setWindowFlag(Qt.WindowType.WindowMaximizeButtonHint,False)
         self.setStatusBar(CenteredStatusBar(self));self.pages=[];self.ready=False;self._first_show=True
         surface=QWidget(objectName="surface");surface.setStyleSheet(STYLE);self.setCentralWidget(surface)
@@ -556,8 +558,15 @@ def make_app():
     global NATIVE_COMBO_STYLE
     app=QApplication(sys.argv);NATIVE_COMBO_STYLE=app.style().objectName();app.setStyleSheet("QToolTip { background-color:#ffffff; color:#174675; border:1px solid #b9cce1; padding:6px; font-family:Segoe UI; font-size:12px; }");app.setWindowIcon(QIcon(str(HERE/"resources/icons/icon.ico")));return app
 if __name__=="__main__":
-    app=make_app();w=Window()
+    app=make_app()
+    if "--dialogue-test" in sys.argv:
+        from dialogue_acceptance import prepare_scheme
+        prepare_scheme(app)
+    w=Window()
     w.show()
+    if "--dialogue-test" in sys.argv:
+        from dialogue_acceptance import run_for_window
+        sys.exit(run_for_window(app,w))
     if "--self-test" in sys.argv:
         from runtime_check import run
         sys.exit(run(app,w))

@@ -1,8 +1,12 @@
 # Torque Calculator
 
-ZeroFlagLabs | Windows desktop application | v2.0.0
+ZeroFlagLabs | Windows desktop application | v2.0.1
 
 Analytical tightening torque and required thread engagement estimates for threaded fasteners. Version 2.0.0 modernises the original v1.0 application and independently reviews and corrects its engineering calculation basis.
+
+## v2.0.1 dialogue consistency maintenance
+
+Standardised dialogue formatting and content, modern scrollbars, consistent update checkboxes and About/Updates information. Inspector dropdowns use native Windows 11 appearance, release focus on selection or dismissal and retain the reading position when precision changes. Calculation methods and data are unchanged.
 
 ## Download
 

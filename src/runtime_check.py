@@ -1,5 +1,6 @@
 """Frozen/local release candidate acceptance checks."""
 import sys,json,traceback,math
+from app_info import APP_VERSION
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from datetime import datetime
@@ -130,7 +131,7 @@ def run(app,w):
         with TemporaryDirectory() as folder:
             w.update_checker.prefs=QSettings(str(Path(folder)/"prefs.ini"),QSettings.Format.IniFormat)
             d=w.make_settings();d.show();app.processEvents()
-            assert d.tabs.count()==4 and d.current_version.text()=="Current version: v2.0.0"
+            assert d.tabs.count()==4 and d.current_version.text()=="Current version: v"+APP_VERSION
             assert d.github_link.openExternalLinks()
             d.check_on_launch.setChecked(False);assert not w.update_checker.enabled()
             d.reject()

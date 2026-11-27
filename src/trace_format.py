@@ -17,7 +17,7 @@ def _math(text):
 def _math_equation(expression, fraction):
     """Use 10 pt for equations and fractions, matching the dimension inputs."""
     if fraction is None:
-        return ('<p style="margin:3px 0 3px 14px;font-size:10pt;color:#233a50;">'
+        return ('<p style="margin:3px 0 3px 14px;font-size:10pt;color:#242424;">'
                 + _math(expression) + '</p>')
     lhs, numer, denom, suffix = fraction
     return ('<table cellspacing="0" cellpadding="0" style="margin-left:13px;">'
